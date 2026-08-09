@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penda AI — The Digital Human Laboratory</title>
+  <meta name="description" content="Penda AI is the AI-powered digital human simulation platform. Visualize and simulate human biology, pharmacology, and drug kinetics in real-time 3D.">
+  <meta name="keywords" content="digital human, medical simulation, pharmacology AI, drug kinetics, human biology visualization, medical education, pharma R&D">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230B140E'/><path d='M10 8h12M16 8v16M11 16h10' stroke='%23D6F92C' stroke-width='2.5' stroke-linecap='round'/></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Three.js 3D WebGL Engine, OBJ & MTL Loaders (webgl-heart) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/fflate.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Vein/Circuit SVG Line Art Layer -->
+  <div class="bg-circuit-container" aria-hidden="true">
+    <svg class="bg-circuit-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 3200" fill="none">
+      <!-- Vascular & Circuit Pattern Lines -->
+      <g stroke="#D6F92C" stroke-width="1.2" opacity="0.14" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Hero Section Circuit / Vein Branches -->
+        <path d="M-100 120 C 150 140, 300 80, 480 220 T 820 180 T 1150 310 T 1500 240" />
+        <path d="M 480 220 C 540 360, 680 420, 760 520 T 920 740" />
+        <path d="M 760 520 C 620 600, 450 540, 310 680 T 180 920" stroke-dasharray="4 4" />
+        <path d="M 1150 310 C 1280 450, 1340 600, 1480 720" />
+        <path d="M 150 400 L 280 500 L 410 440 L 590 610 L 730 590" />
+        
+        <!-- Section Divider 1 Branches -->
+        <path d="M -50 1100 C 200 1050, 400 1250, 650 1180 T 1100 1300 T 1500 1150" />
+        <path d="M 650 1180 L 780 1320 L 920 1280 L 1050 1440" />
+        
+        <!-- Solution & Drug Journey Section Branches -->
+        <path d="M 100 1700 C 350 1650, 520 1850, 800 1760 T 1250 1900 T 1520 1780" />
+        <path d="M 800 1760 C 950 1920, 1100 2050, 1300 2150" />
+        <path d="M 520 1850 C 410 2000, 280 2120, 120 2250" stroke-dasharray="3 3" />
+        
+        <!-- Markets & Vision Section Branches -->
+        <path d="M -80 2400 C 220 2320, 450 2550, 720 2480 T 1180 2620 T 1500 2500" />
+        <path d="M 720 2480 L 860 2640 L 1020 2580 L 1220 2760" />
+
+        <!-- Nodes / Junction Dots -->
+        <circle cx="480" cy="220" r="3.5" fill="#D6F92C" fill-opacity="0.6"/>
+        <circle cx="760" cy="520" r="4" fill="#D6F92C" fill-opacity="0.8"/>
+        <circle cx="1150" cy="310" r="3.5" fill="#D6F92C" fill-opacity="0.6"/>
+        <circle cx="650" cy="1180" r="4" fill="#D6F92C" fill-opacity="0.8"/>
+        <circle cx="800" cy="1760" r="4" fill="#D6F92C" fill-opacity="0.8"/>
+        <circle cx="720" cy="2480" r="3.5" fill="#D6F92C" fill-opacity="0.6"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <div class="nav-container container">
+      <a href="#" class="brand-wordmark" aria-label="Penda AI Home">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2V22M2 12H22M5 5L19 19M19 5L5 19" stroke="#D6F92C" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Penda <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#product" class="nav-link">Product</a>
+        <a href="#journey" class="nav-link">Simulation Engine</a>
+        <a href="#markets" class="nav-link">Markets</a>
+        <a href="#vision" class="nav-link">Vision</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-status-badge">
+          <span class="pulse-dot"></span>
+          <span class="mono-label">LAB MODE v0.84</span>
+        </div>
+        <a href="#waitlist" class="btn btn-lemon btn-sm">
+          <span>Join Waitlist</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow-chip">
+            <span class="mono-text">LAB-MODE // 0.84</span>
+            <span class="chip-divider">|</span>
+            <span class="mono-text">THE DIGITAL HUMAN LABORATORY</span>
+          </div>
+
+          <h1 class="hero-headline">
+            See what medicine does <br class="desktop-only">
+            <span class="highlight-lemon">inside the human body</span>
+          </h1>
+
+          <p class="hero-subhead">
+            The AI-powered digital human simulation platform where students, researchers, and healthcare professionals visualize pharmacology, systemic kinetics, and organ dynamics in high-fidelity 3D.
+          </p>
+
+          <!-- Inline Waitlist Form -->
+          <form class="hero-form" id="hero-quick-form" novalidate>
+            <div class="form-input-group">
+              <div class="input-wrapper">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.8"/>
+                  <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                <input 
+                  type="email" 
+                  id="hero-email" 
+                  name="email" 
+                  class="form-control" 
+                  placeholder="Enter your institutional or work email..." 
+                  required
+                  aria-label="Work or institutional email"
+                >
+              </div>
+              <button type="submit" class="btn btn-lemon btn-hero">
+                <span>Request Early Access</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="form-feedback" id="hero-feedback" aria-live="polite"></div>
+          </form>
+
+          <!-- Social Proof -->
+          <div class="hero-social-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar-pill">MD</span>
+              <span class="avatar-pill">PHD</span>
+              <span class="avatar-pill">RX</span>
+              <span class="avatar-pill">+</span>
+            </div>
+            <p class="social-proof-text">
+              Join <strong class="text-dark"><span id="social-proof-count">3,420</span>+</strong> medical students, clinical researchers, and pharmacologists on the private waitlist.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hero Specimen Preview Graphic -->
+        <div class="hero-graphic-card">
+          <div class="card-header-bar">
+            <div class="header-left">
+              <span class="status-indicator active"></span>
+              <span class="mono-label">LIVE SIMULATION HUD // SPECIMEN #8824-A</span>
+            </div>
+            <div class="header-right">
+              <span class="mono-label">FPS: 60 · PARALLEL CELLULAR THREADS: 1,024</span>
+            </div>
+          </div>
+
+          <div class="hero-visual-viewport">
+            <div class="grid-overlay" aria-hidden="true"></div>
+            
+            <!-- Dynamic SVG Digital Human Cellular HUD -->
+            <svg class="hud-svg" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="pulse-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#D6F92C" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#D6F92C" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="flow-line" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#D6F92C" stop-opacity="0.1"/>
+                  <stop offset="50%" stop-color="#D6F92C" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#D6F92C" stop-opacity="0.1"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Central Organ Network Nodes -->
+              <circle cx="300" cy="160" r="90" stroke="#E6E9DD" stroke-width="1" stroke-dasharray="4 4"/>
+              <circle cx="300" cy="160" r="130" stroke="#E6E9DD" stroke-width="1" opacity="0.6"/>
+              
+              <!-- Vascular Flow Lines -->
+              <path d="M 80 160 C 180 80, 240 240, 300 160 S 420 80, 520 160" stroke="url(#flow-line)" stroke-width="2.5" class="animated-path"/>
+              <path d="M 120 220 C 220 120, 260 280, 300 160 S 380 40, 480 100" stroke="#D6F92C" stroke-width="1" opacity="0.5" stroke-dasharray="6 3"/>
+
+              <!-- Nodes & Receptors -->
+              <g class="hud-nodes">
+                <!-- Cardiac Node -->
+                <g transform="translate(300, 160)">
+                  <circle r="28" fill="#12160F" stroke="#D6F92C" stroke-width="2"/>
+                  <circle r="40" fill="url(#pulse-glow)" class="pulse-ring"/>
+                  <text x="0" y="4" text-anchor="middle" fill="#D6F92C" font-family="JetBrains Mono" font-size="10" font-weight="700">CARDIAC</text>
+                </g>
+
+                <!-- Hepatic Node -->
+                <g transform="translate(180, 110)">
+                  <circle r="18" fill="#FFFFFF" stroke="#12160F" stroke-width="1.5"/>
+                  <text x="0" y="3" text-anchor="middle" fill="#12160F" font-family="JetBrains Mono" font-size="8" font-weight="600">HEPATIC</text>
+                </g>
+
+                <!-- Renal Node -->
+                <g transform="translate(420, 110)">
+                  <circle r="18" fill="#FFFFFF" stroke="#12160F" stroke-width="1.5"/>
+                  <text x="0" y="3" text-anchor="middle" fill="#12160F" font-family="JetBrains Mono" font-size="8" font-weight="600">RENAL</text>
+                </g>
+
+                <!-- Neural Receptor Node -->
+                <g transform="translate(190, 220)">
+                  <circle r="16" fill="#FAFAF3" stroke="#6B7A6E" stroke-width="1"/>
+                  <text x="0" y="3" text-anchor="middle" fill="#6B7A6E" font-family="JetBrains Mono" font-size="8">CNS</text>
+                </g>
+
+                <!-- Pulmonary Node -->
+                <g transform="translate(410, 220)">
+                  <circle r="16" fill="#FAFAF3" stroke="#6B7A6E" stroke-width="1"/>
+                  <text x="0" y="3" text-anchor="middle" fill="#6B7A6E" font-family="JetBrains Mono" font-size="8">PULM</text>
+                </g>
+              </g>
+
+              <!-- Connection Data Lines -->
+              <line x1="180" y1="110" x2="300" y2="160" stroke="#12160F" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="420" y1="110" x2="300" y2="160" stroke="#12160F" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="190" y1="220" x2="300" y2="160" stroke="#6B7A6E" stroke-width="1" opacity="0.4"/>
+              <line x1="410" y1="220" x2="300" y2="160" stroke="#6B7A6E" stroke-width="1" opacity="0.4"/>
+
+              <!-- Telemetry Floating Readouts -->
+              <g font-family="JetBrains Mono" font-size="9">
+                <rect x="20" y="20" width="130" height="46" rx="4" fill="#FFFFFF" stroke="#E6E9DD"/>
+                <text x="30" y="38" fill="#6B7A6E">DRUG: ATORVASTATIN</text>
+                <text x="30" y="52" fill="#12160F" font-weight="700">CONC: 4.82 µmol/L</text>
+
+                <rect x="450" y="20" width="130" height="46" rx="4" fill="#FFFFFF" stroke="#E6E9DD"/>
+                <text x="460" y="38" fill="#6B7A6E">CYP3A4 BINDING</text>
+                <text x="460" y="52" fill="#12160F" font-weight="700">OCCUPANCY: 94.2%</text>
+
+                <rect x="20" y="250" width="150" height="46" rx="4" fill="#FFFFFF" stroke="#E6E9DD"/>
+                <text x="30" y="268" fill="#6B7A6E">SYSTEMIC HALF-LIFE</text>
+                <text x="30" y="282" fill="#12160F" font-weight="700">t½ = 14.2 HOURS</text>
+
+                <rect x="430" y="250" width="150" height="46" rx="4" fill="#FFFFFF" stroke="#E6E9DD"/>
+                <text x="440" y="268" fill="#6B7A6E">BIOAVAILABILITY</text>
+                <text x="440" y="282" fill="#12160F" font-weight="700">F = 12% (FIRST PASS)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="card-footer-bar">
+            <div class="specimen-tags-bar">
+              <span class="specimen-tag">MOLECULE: C33H35FN2O5</span>
+              <span class="specimen-tag">TARGET: HMG-CoA REDUCTASE</span>
+              <span class="specimen-tag active-tag">SIMULATION STATE: STABLE KINETICS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM SECTION -->
+    <section class="problem-section section-padding" id="problem">
+      <div class="container">
+        <div class="section-header center-header">
+          <span class="mono-eyebrow">SLIDE 01 — THE VISUALIZATION GAP</span>
+          <h2 class="section-title">
+            Medicine is dynamic & multi-systemic. <br>
+            Why are we still studying static 2D diagrams?
+          </h2>
+          <p class="section-subhead">
+            Traditional medical education and pharmacological research rely on static textbook illustrations, isolated 2D charts, and simplified equations that fail to capture the complex, cascading reality of human biology.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <!-- Card 1 -->
+          <div class="specimen-card problem-card">
+            <div class="card-tag-header">
+              <span class="specimen-tag tag-muted">ERR_01</span>
+              <span class="mono-label">SPATIAL BLINDNESS</span>
+            </div>
+            <h3 class="card-title">Static 2D Textbooks</h3>
+            <p class="card-body">
+              Paper diagrams flattened across pages erase 3D spatial relationships, tissue depth, and fluid transport dynamics required to truly grasp systemic anatomy.
+            </p>
+            <div class="card-footer-metric">
+              <span class="metric-value">68%</span>
+              <span class="metric-label">of medical students struggle with 3D anatomical spatial orientation</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="specimen-card problem-card">
+            <div class="card-tag-header">
+              <span class="specimen-tag tag-muted">ERR_02</span>
+              <span class="mono-label">KINETIC DISCONNECT</span>
+            </div>
+            <h3 class="card-title">Isolated PK/PD Graphs</h3>
+            <p class="card-body">
+              Standard line graphs show concentration over time but fail to show where the drug actually accumulates, binds, or undergoes metabolic degradation inside living tissue.
+            </p>
+            <div class="card-footer-metric">
+              <span class="metric-value">90%</span>
+              <span class="metric-label">of drug candidates fail due to unpredicted off-target toxicity</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="specimen-card problem-card">
+            <div class="card-tag-header">
+              <span class="specimen-tag tag-muted">ERR_03</span>
+              <span class="mono-label">SYSTEM COMPLEXITY</span>
+            </div>
+            <h3 class="card-title">Polypharmacy Blind Spots</h3>
+            <p class="card-body">
+              Predicting multi-drug interactions, enzymatic competition, and organ cross-talk in your head is nearly impossible without multi-scale computational simulation.
+            </p>
+            <div class="card-footer-metric">
+              <span class="metric-value">1.3M+</span>
+              <span class="metric-label">annual adverse drug event hospitalizations in the US alone</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="specimen-card problem-card">
+            <div class="card-tag-header">
+              <span class="specimen-tag tag-muted">ERR_04</span>
+              <span class="mono-label">COMMUNICATION BARRIER</span>
+            </div>
+            <h3 class="card-title">Abstract Patient Education</h3>
+            <p class="card-body">
+              Clinicians lack intuitive tools to visually explain complex pathology, surgical interventions, and drug mechanisms to patients, leading to low treatment compliance.
+            </p>
+            <div class="card-footer-metric">
+              <span class="metric-value">50%</span>
+              <span class="metric-label">of chronic disease patients do not take medications as prescribed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTION SECTION: MEET PENDA AI -->
+    <section class="solution-section section-padding bg-warm" id="product">
+      <div class="container">
+        <div class="solution-layout">
+          <div class="solution-text-column">
+            <span class="mono-eyebrow">SLIDE 02 — THE SOLUTION</span>
+            <h2 class="section-title">
+              Meet Penda AI: <br>
+              The Digital Human Engine
+            </h2>
+            <p class="section-subhead">
+              We bridge generative AI, biophysical differential modeling, and real-time 3D graphics to create a living, computational representation of human physiology.
+            </p>
+
+            <ul class="feature-checklist">
+              <li class="checklist-item">
+                <span class="check-icon">✓</span>
+                <div>
+                  <strong>Multi-Scale Simulation Engine</strong>
+                  <p>From sub-nanometer molecular receptor docking to whole-body vascular circulation.</p>
+                </div>
+              </li>
+              <li class="checklist-item">
+                <span class="check-icon">✓</span>
+                <div>
+                  <strong>Generative AI Patient Synthesis</strong>
+                  <p>Instantly generate virtual patient cohorts varying in age, genetics, organ function, and pathology.</p>
+                </div>
+              </li>
+              <li class="checklist-item">
+                <span class="check-icon">✓</span>
+                <div>
+                  <strong>Real-Time Pharmacokinetic Readouts</strong>
+                  <p>Watch drug absorption, blood-brain barrier transport, and renal clearance happen frame-by-frame.</p>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Specimen Chips / Keyword Pills -->
+            <div class="chips-container-block">
+              <span class="mono-label label-block">SUPPORTED SIMULATION DOMAINS:</span>
+              <div class="chips-flex">
+                <button class="specimen-chip active" data-filter="all">Organs & Systems</button>
+                <button class="specimen-chip" data-filter="pharma">Diseases & Pathology</button>
+                <button class="specimen-chip" data-filter="pkpd">Medications & Molecules</button>
+                <button class="specimen-chip" data-filter="cellular">Physiological Processes</button>
+                <button class="specimen-chip" data-filter="genetic">Receptor Kinetics</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Engine Preview Box -->
+          <div class="solution-interactive-box">
+            <div class="box-inner-card">
+              <div class="hud-top-nav">
+                <span class="mono-label">PENDA AI // MODEL ENGINE v4.2</span>
+                <span class="specimen-tag tag-lemon">ACTIVE RUNTIME</span>
+              </div>
+
+              <div class="interactive-organ-view">
+                <!-- SVG Interactive Organ Simulation Mockup -->
+                <svg viewBox="0 0 400 280" class="organ-svg">
+                  <!-- Anatomical Grid Background -->
+                  <pattern id="grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E6E9DD" stroke-width="0.6"/>
+                  </pattern>
+                  <rect width="400" height="280" fill="url(#grid-pattern)" />
+
+                  <!-- Vascular Tree SVG Paths -->
+                  <path d="M 200 20 L 200 260" stroke="#12160F" stroke-width="3"/>
+                  <path d="M 200 80 C 130 90, 80 130, 70 180" stroke="#D6F92C" stroke-width="2.5"/>
+                  <path d="M 200 80 C 270 90, 320 130, 330 180" stroke="#12160F" stroke-width="1.8"/>
+                  <path d="M 200 140 C 140 160, 110 210, 100 250" stroke="#6B7A6E" stroke-width="1.5" stroke-dasharray="4 2"/>
+                  <path d="M 200 140 C 260 160, 290 210, 300 250" stroke="#D6F92C" stroke-width="1.5"/>
+
+                  <!-- Interactive Node Rings -->
+                  <circle cx="200" cy="80" r="16" fill="#12160F" />
+                  <circle cx="200" cy="80" r="8" fill="#D6F92C" />
+
+                  <circle cx="70" cy="180" r="22" fill="#FFFFFF" stroke="#12160F" stroke-width="2"/>
+                  <text x="70" y="184" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700">LUNGS</text>
+
+                  <circle cx="330" cy="180" r="22" fill="#FFFFFF" stroke="#12160F" stroke-width="2"/>
+                  <text x="330" y="184" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700">KIDNEY</text>
+
+                  <circle cx="200" cy="160" r="26" fill="#D6F92C" fill-opacity="0.2" stroke="#12160F" stroke-width="2"/>
+                  <text x="200" y="164" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="800">HEART</text>
+                </svg>
+
+                <!-- Parameter Controls Overlay -->
+                <div class="simulation-controls-overlay">
+                  <div class="control-row">
+                    <span class="mono-label">DOSE RATE: <strong id="dose-val">50 mg</strong></span>
+                    <input type="range" id="dose-slider" min="10" max="100" value="50" class="sim-slider" aria-label="Dose Rate Slider">
+                  </div>
+                  <div class="control-row">
+                    <span class="mono-label">PATIENT AGE: <strong id="age-val">42 YRS</strong></span>
+                    <input type="range" id="age-slider" min="18" max="85" value="42" class="sim-slider" aria-label="Patient Age Slider">
+                  </div>
+                </div>
+              </div>
+
+              <div class="hud-bottom-telemetry">
+                <div class="telemetry-item">
+                  <span class="mono-label">CLEARANCE RATE</span>
+                  <span class="telemetry-value" id="clearance-val">12.4 L/hr</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="mono-label">PEAK CONCENTRATION</span>
+                  <span class="telemetry-value" id="cmax-val">8.40 mg/L</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="mono-label">SAFETY MARGIN</span>
+                  <span class="telemetry-value text-lemon-bg" id="safety-val">OPTIMAL (4.2x)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDIAC SIMULATION SECTION: 3D BLOOD FLOW THROUGH THE HEART (CARdiFLOW ENGINE) -->
+    <section class="cardiac-section section-padding" id="cardiac-simulation">
+      <div class="container">
+        <div class="section-header center-header">
+          <span class="mono-eyebrow">[ SPECIMEN MODULE // 02-CARDIO ] CARDIAC 3D SIMULATION</span>
+          <h2 class="section-title">
+            Simulate Real-Time <br>
+            <span class="highlight-lemon">Blood Flow Through the Human Heart</span>
+          </h2>
+          <p class="section-subhead">
+            Powered by the CARdiFlow multi-stage hemodynamic architecture. Visualize continuous dual-stream blood flow, 4-chamber cardiac valves, and precise stage-by-stage kinetics.
+          </p>
+          <div class="heart-ref-badge">
+            <span class="mono-label">SIMULATION ENGINE: CARdiFLOW ARCHITECTURE</span>
+            <a href="https://github.com/epihel/webgl-heart.git" target="_blank" rel="noopener noreferrer" class="ref-link-pill active-repo-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>GitHub: epihel / webgl-heart 3D Mesh</span>
+            </a>
+            <a href="https://github.com/Zai-shen/CARdiFlow.git" target="_blank" rel="noopener noreferrer" class="ref-link-pill">
+              <span>CARdiFlow Kinetics</span>
+            </a>
+            <a href="https://www.shutterstock.com/video/clip-3669208581-human-heart-3d-illustration-blood-flow-through" target="_blank" rel="noopener noreferrer" class="ref-link-pill">
+              <span>View Reference 3D Clip</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Heart Simulation Viewport Container -->
+        <div class="heart-viewport-card">
+          <div class="card-header-bar flex-wrap-bar">
+            <div class="header-left">
+              <span class="status-indicator active"></span>
+              <span class="mono-label">CARdiFLOW ENGINE v1.2 // 3D KINETICS</span>
+            </div>
+            
+            <div class="header-middle">
+              <!-- CARdiFlow Mode Toggle: Dual Continuous vs Single Step -->
+              <span class="mono-label">FLOW MODE:</span>
+              <div class="mode-toggle-group">
+                <button class="specimen-chip cardiflow-mode-btn active" data-flowmode="DUAL_CONTINUOUS">Dual Continuous</button>
+                <button class="specimen-chip cardiflow-mode-btn" data-flowmode="SINGLE">Sequential Steps</button>
+              </div>
+            </div>
+
+            <div class="header-right">
+              <!-- CARdiFlow Label Density Mode -->
+              <span class="mono-label">LABELS:</span>
+              <div class="label-density-group">
+                <button class="specimen-chip density-btn active" data-density="SPARSE">Sparse</button>
+                <button class="specimen-chip density-btn" data-density="MODERATE">Moderate</button>
+                <button class="specimen-chip density-btn" data-density="PRECISE">Precise</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARdiFlow Sequential Step Toolbar (Active when Single Step is selected) -->
+          <div class="cardiflow-steps-bar" id="cardiflow-steps-bar">
+            <span class="mono-label">CARdiFLOW STAGES:</span>
+            <div class="steps-flex">
+              <button class="specimen-chip cardiflow-step-btn active" data-flowstep="0">S1: Vena Cava ➔ RA</button>
+              <button class="specimen-chip cardiflow-step-btn" data-flowstep="1">S2: Tricuspid ➔ RV</button>
+              <button class="specimen-chip cardiflow-step-btn" data-flowstep="2">S3: Pulm Artery</button>
+              <button class="specimen-chip cardiflow-step-btn" data-flowstep="3">S4: Pulm Veins ➔ LA</button>
+              <button class="specimen-chip cardiflow-step-btn" data-flowstep="4">S5: Mitral ➔ LV</button>
+              <button class="specimen-chip cardiflow-step-btn" data-flowstep="5">S6: Aorta Arch</button>
+            </div>
+          </div>
+
+          <div class="heart-canvas-container">
+            <canvas id="heart-canvas" width="1120" height="480"></canvas>
+            
+            <!-- 3D Viewport Interaction Guide -->
+            <div class="orbit-guide-pill">
+              <span class="mono-label">3D WEBGL ENGINE // DRAG TO ROTATE 360° · SCROLL TO ZOOM</span>
+            </div>
+
+            <!-- Real-Time Floating Chamber & Valve Badges -->
+            <div class="chamber-badge badge-aorta" id="badge-aorta">
+              <span class="dot-red"></span>
+              <span class="mono-label">AORTA ARCH (S6)</span>
+              <span class="badge-val">120 mmHg</span>
+            </div>
+            
+            <div class="chamber-badge badge-ra" id="badge-ra">
+              <span class="dot-blue"></span>
+              <span class="mono-label">RIGHT ATRIUM (S1)</span>
+              <span class="badge-val">4 mmHg</span>
+            </div>
+
+            <div class="chamber-badge badge-lv" id="badge-lv">
+              <span class="dot-red"></span>
+              <span class="mono-label">LEFT VENTRICLE (S5)</span>
+              <span class="badge-val">118 mmHg</span>
+            </div>
+
+            <div class="chamber-badge badge-pa" id="badge-pa">
+              <span class="dot-blue"></span>
+              <span class="mono-label">PULMONARY ARTERY (S3)</span>
+              <span class="badge-val">22 mmHg</span>
+            </div>
+
+            <!-- Simulation Controls Bar -->
+            <div class="heart-controls-panel">
+              <div class="heart-control-group">
+                <button id="toggle-heart-anim" class="btn btn-lemon btn-sm">
+                  <span id="heart-play-text">Pause Simulation</span>
+                </button>
+                <button id="reset-3d-view" class="specimen-chip">
+                  <span>Reset 3D Camera</span>
+                </button>
+              </div>
+
+              <div class="heart-slider-group">
+                <span class="mono-label">PULSE RATE: <strong id="bpm-val" class="text-dark">72 BPM</strong></span>
+                <input type="range" id="bpm-slider" min="40" max="160" value="72" class="sim-slider" aria-label="Heart Rate BPM Slider">
+              </div>
+            </div>
+          </div>
+
+          <!-- CARdiFlow Live Valve Controller Status Bar -->
+          <div class="valves-status-bar">
+            <span class="mono-label bar-title">CARdiFLOW VALVE CONTROLLER STATES:</span>
+            <div class="valves-grid">
+              <div class="valve-pill" id="valve-tricuspid">
+                <span class="mono-label">TRICUSPID VALVE</span>
+                <span class="valve-state state-open">OPEN</span>
+              </div>
+              <div class="valve-pill" id="valve-pulmonary">
+                <span class="mono-label">PULMONARY VALVE</span>
+                <span class="valve-state state-closed">CLOSED</span>
+              </div>
+              <div class="valve-pill" id="valve-mitral">
+                <span class="mono-label">MITRAL VALVE</span>
+                <span class="valve-state state-open">OPEN</span>
+              </div>
+              <div class="valve-pill" id="valve-aortic">
+                <span class="mono-label">AORTIC VALVE</span>
+                <span class="valve-state state-closed">CLOSED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Telemetry HUD Bar -->
+          <div class="heart-telemetry-bar">
+            <div class="h-telemetry-col">
+              <span class="mono-label">CARDIAC OUTPUT</span>
+              <strong class="h-tel-val" id="co-val">5.04 L/min</strong>
+            </div>
+            <div class="h-telemetry-col">
+              <span class="mono-label">STROKE VOLUME</span>
+              <strong class="h-tel-val" id="sv-val">70.0 mL</strong>
+            </div>
+            <div class="h-telemetry-col">
+              <span class="mono-label">CORONARY PERFUSION</span>
+              <strong class="h-tel-val" id="cp-val">225 mL/min</strong>
+            </div>
+            <div class="h-telemetry-col">
+              <span class="mono-label">FLOW VELOCITY</span>
+              <strong class="h-tel-val" id="vel-val">1.12 m/s</strong>
+            </div>
+            <div class="h-telemetry-col">
+              <span class="mono-label">MYOCARDIAL DEMAND</span>
+              <span class="specimen-tag tag-lemon" id="o2-demand-val">OPTIMAL SUPPLY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERO USE CASE: THE DRUG JOURNEY FLOW STEPPER -->
+    <section class="journey-section section-padding" id="journey">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-eyebrow">SLIDE 03 — HERO USE CASE</span>
+          <h2 class="section-title">Visualizing the Complete Drug Journey</h2>
+          <p class="section-subhead">
+            Trace a therapeutic molecule from administration to excretion with synchronized pharmacokinetics and organ response readouts.
+          </p>
+        </div>
+
+        <!-- Horizontal Stepper Component -->
+        <div class="stepper-wrapper">
+          <div class="stepper-track" role="tablist" aria-label="Drug Journey Steps">
+            <button class="step-btn active" data-step="0" role="tab" aria-selected="true">
+              <span class="step-num">01</span>
+              <span class="step-name">Administration</span>
+            </button>
+            <div class="step-connector"></div>
+
+            <button class="step-btn" data-step="1" role="tab" aria-selected="false">
+              <span class="step-num">02</span>
+              <span class="step-name">Absorption</span>
+            </button>
+            <div class="step-connector"></div>
+
+            <button class="step-btn" data-step="2" role="tab" aria-selected="false">
+              <span class="step-num">03</span>
+              <span class="step-name">Bloodstream</span>
+            </button>
+            <div class="step-connector"></div>
+
+            <button class="step-btn" data-step="3" role="tab" aria-selected="false">
+              <span class="step-num">04</span>
+              <span class="step-name">Distribution</span>
+            </button>
+            <div class="step-connector"></div>
+
+            <button class="step-btn" data-step="4" role="tab" aria-selected="false">
+              <span class="step-num">05</span>
+              <span class="step-name">Target Organ</span>
+            </button>
+            <div class="step-connector"></div>
+
+            <button class="step-btn" data-step="5" role="tab" aria-selected="false">
+              <span class="step-num">06</span>
+              <span class="step-name">Metabolism</span>
+            </button>
+            <div class="step-connector"></div>
+
+            <button class="step-btn" data-step="6" role="tab" aria-selected="false">
+              <span class="step-num">07</span>
+              <span class="step-name">Excretion</span>
+            </button>
+          </div>
+
+          <!-- Step Display Container -->
+          <div class="step-detail-card grid-2col">
+            <div class="step-info-col">
+              <div class="card-tag-header">
+                <span class="specimen-tag active-tag" id="step-tag">STAGE 01 / 07</span>
+                <span class="mono-label" id="step-location">SITE: ORAL / GASTRIC INGESTION</span>
+              </div>
+
+              <h3 class="step-title" id="step-title">1. Oral Administration & Disintegration</h3>
+              <p class="step-description" id="step-desc">
+                The therapeutic pill enters the stomach, where gastric fluids break down the solid matrix. Penda AI models disintegration rates based on pH, gastric motility, and pill coating formulation in real time.
+              </p>
+
+              <div class="step-metrics-list">
+                <div class="metric-row">
+                  <span class="mono-label">DISINTEGRATION TIME (t90):</span>
+                  <strong class="mono-value" id="metric-1">4.2 MIN</strong>
+                </div>
+                <div class="metric-row">
+                  <span class="mono-label">GASTRIC pH ENVIRONMENT:</span>
+                  <strong class="mono-value" id="metric-2">1.8 pH</strong>
+                </div>
+                <div class="metric-row">
+                  <span class="mono-label">SOLUBILITY COEFFICIENT:</span>
+                  <strong class="mono-value" id="metric-3">High (BCS Class I)</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Digital Patient Readout Panel -->
+            <div class="digital-patient-card">
+              <div class="card-header-bar">
+                <span class="mono-label">PATIENT SPECIMEN DATA READOUT</span>
+                <span class="specimen-tag tag-muted">PATIENT ID: #PX-9042</span>
+              </div>
+
+              <div class="patient-grid-metrics">
+                <div class="patient-metric">
+                  <span class="mono-label">AGE / SEX</span>
+                  <span class="patient-val">35 YRS · MALE</span>
+                </div>
+                <div class="patient-metric">
+                  <span class="mono-label">WEIGHT / BMI</span>
+                  <span class="patient-val">70.4 KG · 22.8</span>
+                </div>
+                <div class="patient-metric">
+                  <span class="mono-label">KNOWN ALLERGIES</span>
+                  <span class="patient-val text-alert">PENICILLIN (MILD)</span>
+                </div>
+                <div class="patient-metric">
+                  <span class="mono-label">PRIMARY TARGET</span>
+                  <span class="patient-val">β1-ADRENERGIC RECEPTOR</span>
+                </div>
+                <div class="patient-metric">
+                  <span class="mono-label">RENAL eGFR</span>
+                  <span class="patient-val">104 mL/min/1.73m²</span>
+                </div>
+                <div class="patient-metric">
+                  <span class="mono-label">CYP450 PHENOTYPE</span>
+                  <span class="patient-val text-lemon-fg">EXTENSIVE METABOLIZER</span>
+                </div>
+              </div>
+
+              <div class="plasma-chart-stub">
+                <div class="chart-header">
+                  <span class="mono-label">PLASMA CONCENTRATION CURVE (Cp vs. TIME)</span>
+                </div>
+                <svg viewBox="0 0 300 80" class="chart-svg">
+                  <!-- Grid lines -->
+                  <line x1="0" y1="20" x2="300" y2="20" stroke="#E6E9DD" stroke-width="0.8"/>
+                  <line x1="0" y1="50" x2="300" y2="50" stroke="#E6E9DD" stroke-width="0.8"/>
+                  <!-- Curve -->
+                  <path id="chart-curve-path" d="M 10 70 Q 60 10, 120 30 T 290 65" fill="none" stroke="#12160F" stroke-width="2"/>
+                  <!-- Active point marker -->
+                  <circle id="chart-point" cx="60" cy="15" r="4" fill="#D6F92C" stroke="#12160F" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKETS SECTION -->
+    <section class="markets-section section-padding bg-warm" id="markets">
+      <div class="container">
+        <div class="section-header center-header">
+          <span class="mono-eyebrow">SLIDE 04 — TARGET APPLICATIONS</span>
+          <h2 class="section-title">Built for the Entire Medical Ecosystem</h2>
+          <p class="section-subhead">
+            Whether training the next generation of physicians or expediting multi-million dollar pharmaceutical trials, Penda AI provides purpose-built simulation interfaces.
+          </p>
+        </div>
+
+        <div class="markets-grid">
+          <!-- Market 1 -->
+          <div class="market-card">
+            <div class="card-num-badge">01</div>
+            <span class="specimen-chip">EDUCATION</span>
+            <h3 class="market-title">Medical Education</h3>
+            <p class="market-desc">
+              Transform lectures into interactive 3D simulations. Students manipulate patient parameters, observe physiological responses, and master pathophysiology intuitively.
+            </p>
+            <ul class="market-bullets">
+              <li>Interactive 3D Virtual Cadavers</li>
+              <li>Case-Based Clinical Scenarios</li>
+              <li>Real-time Physiology Quizzes</li>
+            </ul>
+          </div>
+
+          <!-- Market 2 -->
+          <div class="market-card">
+            <div class="card-num-badge">02</div>
+            <span class="specimen-chip">PHARMACOLOGY</span>
+            <h3 class="market-title">Pharmacy & Therapeutics</h3>
+            <p class="market-desc">
+              Visualize drug-drug interactions, enzymatic metabolic pathways, and receptor occupancy to prevent prescribing errors and optimize dosing regimens.
+            </p>
+            <ul class="market-bullets">
+              <li>Polypharmacy Interaction Matrix</li>
+              <li>CYP450 Enzyme Inhibitor Simulation</li>
+              <li>Renal & Hepatic Dosing Calculators</li>
+            </ul>
+          </div>
+
+          <!-- Market 3 -->
+          <div class="market-card">
+            <div class="card-num-badge">03</div>
+            <span class="specimen-chip">RESEARCH</span>
+            <h3 class="market-title">Biomedical Research</h3>
+            <p class="market-desc">
+              Accelerate hypothesis generation. Model cellular signal cascades, ion channel kinetics, and gene expression changes before entering wet-lab testing.
+            </p>
+            <ul class="market-bullets">
+              <li>In-Silico Target Validation</li>
+              <li>Cellular Signal Cascade Modeling</li>
+              <li>Custom Biophysical Parameter Tuning</li>
+            </ul>
+          </div>
+
+          <!-- Market 4 -->
+          <div class="market-card">
+            <div class="card-num-badge">04</div>
+            <span class="specimen-chip">CLINICAL</span>
+            <h3 class="market-title">Clinical Healthcare</h3>
+            <p class="market-desc">
+              Empower physicians with patient-facing visual consultation tools. Show patients exactly how prescribed therapies work inside their specific organs.
+            </p>
+            <ul class="market-bullets">
+              <li>Patient Communication Dashboards</li>
+              <li>Treatment Adherence Visualization</li>
+              <li>Surgical & Procedural Previews</li>
+            </ul>
+          </div>
+
+          <!-- Market 5 -->
+          <div class="market-card market-card-wide">
+            <div class="card-num-badge">05</div>
+            <span class="specimen-chip tag-lemon-chip">ENTERPRISE R&D</span>
+            <h3 class="market-title">Pharmaceutical R&D</h3>
+            <p class="market-desc">
+              Reduce early-stage drug candidate attrition. Model off-target toxicity, virtual patient population dynamics, and systemic organ safety margins in silicon before Phase I trials.
+            </p>
+            <div class="wide-stats-row">
+              <div class="wide-stat">
+                <strong>40% REDUCTION</strong>
+                <span>In Pre-Clinical Testing Time</span>
+              </div>
+              <div class="wide-stat">
+                <strong>10,000+</strong>
+                <span>Virtual Cohort Simulations / Hour</span>
+              </div>
+              <div class="wide-stat">
+                <strong>FDA-ALIGNED</strong>
+                <span>In-Silico Evidence Framework</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION / WHY NOW SECTION -->
+    <section class="vision-section section-padding" id="vision">
+      <div class="container">
+        <div class="vision-card-wrapper">
+          <div class="vision-quote-content">
+            <span class="mono-eyebrow">SLIDE 05 — THE VISION</span>
+            <blockquote class="vision-quote">
+              "The next breakthrough in medicine won’t just be synthesized in a test tube — it will be computed inside a virtual human."
+            </blockquote>
+
+            <p class="vision-body">
+              For decades, aviation has relied on flight simulators to train pilots and stress-test aircraft design before leaving the ground. Medicine deserves the exact same computational rigor. Penda AI is building the foundational digital human operating system for the next century of healthcare.
+            </p>
+
+            <div class="vision-author-row">
+              <div class="author-avatar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" fill="#12160F"/>
+                </svg>
+              </div>
+              <div class="author-info">
+                <strong>Dr. Alexander Vance, MD, PhD</strong>
+                <span>Founder & Chief Scientist, Penda AI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAITLIST CTA SECTION (SIGNATURE DARK PANEL) -->
+    <section class="waitlist-section section-padding-lg" id="waitlist">
+      <div class="container">
+        <div class="dark-panel-container">
+          <div class="dark-panel-content">
+            
+            <div class="dark-header">
+              <div class="eyebrow-chip dark-chip">
+                <span class="mono-text text-lemon">SPECIMEN ACCESS // PRIVATE BETA</span>
+              </div>
+              <h2 class="dark-headline">
+                Be first inside <br>
+                <span class="text-lemon">the laboratory.</span>
+              </h2>
+              <p class="dark-subhead">
+                We are gradually opening access to select medical schools, pharmacology departments, and clinical research teams. Join the priority waitlist to secure early access.
+              </p>
+            </div>
+
+            <!-- Comprehensive Waitlist Form -->
+            <form class="waitlist-main-form" id="main-waitlist-form" novalidate>
+              <div class="form-grid">
+                <!-- Email Field -->
+                <div class="form-field full-width">
+                  <label for="waitlist-email" class="form-label">
+                    Work / Institutional Email <span class="required-star">*</span>
+                  </label>
+                  <input 
+                    type="email" 
+                    id="waitlist-email" 
+                    name="email" 
+                    class="form-control dark-input" 
+                    placeholder="name@university.edu or name@pharma.com" 
+                    required
+                  >
+                  <span class="field-error" id="email-error"></span>
+                </div>
+
+                <!-- Full Name Field -->
+                <div class="form-field half-width">
+                  <label for="waitlist-name" class="form-label">Full Name</label>
+                  <input 
+                    type="text" 
+                    id="waitlist-name" 
+                    name="fullName" 
+                    class="form-control dark-input" 
+                    placeholder="Dr. Sarah Jenkins"
+                  >
+                </div>
+
+                <!-- Role Selection Dropdown -->
+                <div class="form-field half-width">
+                  <label for="waitlist-role" class="form-label">Primary Role</label>
+                  <select id="waitlist-role" name="role" class="form-control dark-input dark-select">
+                    <option value="" disabled selected>Select your role...</option>
+                    <option value="student">Medical / Pharmacy Student</option>
+                    <option value="researcher">Academic Researcher / Professor</option>
+                    <option value="clinician">Physician / Healthcare Professional</option>
+                    <option value="pharma">Pharmaceutical R&D Scientist</option>
+                    <option value="other">Other Healthcare Enthusiast</option>
+                  </select>
+                </div>
+
+                <!-- Institution / Company -->
+                <div class="form-field half-width">
+                  <label for="waitlist-org" class="form-label">Institution / Organization</label>
+                  <input 
+                    type="text" 
+                    id="waitlist-org" 
+                    name="organization" 
+                    class="form-control dark-input" 
+                    placeholder="e.g. Johns Hopkins / Novartis"
+                  >
+                </div>
+
+                <!-- Primary Interest -->
+                <div class="form-field half-width">
+                  <label for="waitlist-interest" class="form-label">Primary Use Case</label>
+                  <select id="waitlist-interest" name="interest" class="form-control dark-input dark-select">
+                    <option value="" disabled selected>Select primary focus...</option>
+                    <option value="education">Curriculum & 3D Classroom Teaching</option>
+                    <option value="pkpd">Pharmacokinetics & Drug Kinetics</option>
+                    <option value="patient_ed">Patient Consultation & Communication</option>
+                    <option value="trial_sim">Clinical Trial In-Silico Simulation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-lemon btn-lg btn-block" id="submit-waitlist-btn">
+                  <span class="btn-text">Join Priority Waitlist</span>
+                  <span class="btn-spinner hidden" aria-hidden="true"></span>
+                  <svg class="btn-arrow" width="18" height="18" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="form-privacy-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#6B7A6E" stroke-width="2"/>
+                </svg>
+                <span>We respect institutional privacy. No spam. Unsubscribe anytime.</span>
+              </div>
+            </form>
+
+            <!-- Waitlist Success Confirmation Card (Hidden by default) -->
+            <div class="waitlist-success-card hidden" id="waitlist-success">
+              <div class="success-icon-badge">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" fill="#D6F92C"/>
+                  <path d="M8 12l3 3 5-6" stroke="#0B140E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <h3 class="success-title">Welcome to the Laboratory</h3>
+              <p class="success-msg">
+                Your spot has been reserved. You are currently position <strong class="text-lemon"><span id="queue-position">#2,842</span></strong> on the private access queue.
+              </p>
+
+              <div class="referral-box">
+                <span class="mono-label text-muted">YOUR DEDICATED REFERRAL LINK:</span>
+                <div class="copy-input-group">
+                  <input type="text" readonly id="ref-link" value="https://penda.ai/waitlist?ref=LAB-8824" class="form-control dark-input copy-input">
+                  <button type="button" class="btn btn-lemon btn-sm" id="copy-ref-btn">
+                    <span id="copy-btn-text">Copy Link</span>
+                  </button>
+                </div>
+                <span class="mono-label sub-ref-note">Share with colleagues to jump 50 spots ahead for each join.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#" class="brand-wordmark">
+            <span class="brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2V22M2 12H22M5 5L19 19M19 5L5 19" stroke="#D6F92C" stroke-width="2"/>
+              </svg>
+            </span>
+            <span class="brand-text">Penda <span class="brand-ai">AI</span></span>
+          </a>
+          <p class="footer-tagline">
+            See Medicine. Inside the Human Body.
+          </p>
+        </div>
+
+        <div class="footer-nav-cols">
+          <div class="footer-col">
+            <span class="mono-label col-title">PLATFORM</span>
+            <a href="#product" class="footer-link">Simulation Engine</a>
+            <a href="#journey" class="footer-link">Drug Journey Flow</a>
+            <a href="#markets" class="footer-link">Target Applications</a>
+          </div>
+
+          <div class="footer-col">
+            <span class="mono-label col-title">COMPANY</span>
+            <a href="#vision" class="footer-link">About Vision</a>
+            <a href="#waitlist" class="footer-link">Early Access</a>
+            <a href="mailto:contact@penda.ai" class="footer-link">Institutional Contact</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="system-status">
+          <span class="status-indicator active"></span>
+          <span class="mono-label">SYSTEM STATUS: ONLINE // BUILD 2026.4.1</span>
+        </div>
+        <p class="copyright-text">
+          &copy; 2026 Penda AI Inc. All rights reserved. The Digital Human Laboratory is a registered mark.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

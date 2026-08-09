@@ -1,0 +1,12 @@
+# External cloned repositories
+cardiflow_repo/
+webgl_heart_repo/
+webgl_heart_repo_2/
+
+# Unused large raw 3D assets (using assets/webgl_heart/ instead)
+assets/models/
+
+# OS / Editor temporary files
+.DS_Store
+Thumbs.db
+*.log
