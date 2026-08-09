@@ -410,34 +410,13 @@
               </div>
 
               <div class="interactive-organ-view">
-                <!-- SVG Interactive Organ Simulation Mockup -->
-                <svg viewBox="0 0 400 280" class="organ-svg">
-                  <!-- Anatomical Grid Background -->
-                  <pattern id="grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E6E9DD" stroke-width="0.6"/>
-                  </pattern>
-                  <rect width="400" height="280" fill="url(#grid-pattern)" />
-
-                  <!-- Vascular Tree SVG Paths -->
-                  <path d="M 200 20 L 200 260" stroke="#12160F" stroke-width="3"/>
-                  <path d="M 200 80 C 130 90, 80 130, 70 180" stroke="#D6F92C" stroke-width="2.5"/>
-                  <path d="M 200 80 C 270 90, 320 130, 330 180" stroke="#12160F" stroke-width="1.8"/>
-                  <path d="M 200 140 C 140 160, 110 210, 100 250" stroke="#6B7A6E" stroke-width="1.5" stroke-dasharray="4 2"/>
-                  <path d="M 200 140 C 260 160, 290 210, 300 250" stroke="#D6F92C" stroke-width="1.5"/>
-
-                  <!-- Interactive Node Rings -->
-                  <circle cx="200" cy="80" r="16" fill="#12160F" />
-                  <circle cx="200" cy="80" r="8" fill="#D6F92C" />
-
-                  <circle cx="70" cy="180" r="22" fill="#FFFFFF" stroke="#12160F" stroke-width="2"/>
-                  <text x="70" y="184" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700">LUNGS</text>
-
-                  <circle cx="330" cy="180" r="22" fill="#FFFFFF" stroke="#12160F" stroke-width="2"/>
-                  <text x="330" y="184" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700">KIDNEY</text>
-
-                  <circle cx="200" cy="160" r="26" fill="#D6F92C" fill-opacity="0.2" stroke="#12160F" stroke-width="2"/>
-                  <text x="200" y="164" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="800">HEART</text>
-                </svg>
+                <!-- Static Non-Simulating 3D WebGL Heart Viewer (webgl-heart) -->
+                <div class="static-heart-container">
+                  <canvas id="static-heart-canvas" width="400" height="280"></canvas>
+                  <div class="orbit-guide-pill static-pill">
+                    <span class="mono-label">3D BIOLOGICAL SPECIMEN // STATIC ANATOMICAL VIEW</span>
+                  </div>
+                </div>
 
                 <!-- Parameter Controls Overlay -->
                 <div class="simulation-controls-overlay">

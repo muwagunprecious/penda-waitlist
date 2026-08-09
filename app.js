@@ -517,141 +517,10 @@ document.addEventListener('DOMContentLoaded', () => {
     innerBlueLight.position.set(-1.5, 2, 1);
     scene.add(innerBlueLight);
 
-    // 3D Heart Master Group
+    // 3D Heart Master Group (Renders exclusively the 3D heart model from github.com/epihel/webgl-heart)
     const heartGroup = new THREE.Group();
     heartGroup.position.set(0, isMobile ? 0.8 : 0.6, 0);
     scene.add(heartGroup);
-
-    // 3D Anatomical Heart Geometry (Guaranteed 100% Vibrant & Visible)
-    const procHeartGroup = new THREE.Group();
-    procHeartGroup.scale.set(1.55, 1.55, 1.55);
-    heartGroup.add(procHeartGroup);
-
-    // High-realism myocardium material: deep crimson red with wet specular gloss
-    const myocardiumMat = new THREE.MeshStandardMaterial({
-      color: 0xB81D1D,
-      emissive: 0x3A0505,
-      roughness: 0.22,
-      metalness: 0.12
-    });
-
-    const aortaMat = new THREE.MeshStandardMaterial({
-      color: 0xE11D48,
-      emissive: 0x4C0519,
-      roughness: 0.18,
-      metalness: 0.15
-    });
-
-    const venaCavaMat = new THREE.MeshStandardMaterial({
-      color: 0x2563EB,
-      emissive: 0x1E3A8A,
-      roughness: 0.18,
-      metalness: 0.15
-    });
-
-    const lemonVesselMat = new THREE.MeshStandardMaterial({
-      color: 0xD6F92C,
-      emissive: 0xD6F92C,
-      emissiveIntensity: 0.7,
-      roughness: 0.1
-    });
-
-    // 1. Left Ventricle 3D Volumetric Myocardium Mesh
-    const lvGeo = new THREE.SphereGeometry(3.2, 36, 36);
-    lvGeo.scale(0.92, 1.45, 0.92);
-    const lvMesh = new THREE.Mesh(lvGeo, myocardiumMat);
-    lvMesh.position.set(1.1, -1.1, 0);
-    procHeartGroup.add(lvMesh);
-
-    // 2. Right Ventricle 3D Volumetric Mesh
-    const rvGeo = new THREE.SphereGeometry(2.8, 36, 36);
-    rvGeo.scale(1.0, 1.35, 0.88);
-    const rvMesh = new THREE.Mesh(rvGeo, myocardiumMat);
-    rvMesh.position.set(-1.3, -0.9, 0.4);
-    procHeartGroup.add(rvMesh);
-
-    // 3. Left Atrium 3D Mesh
-    const laGeo = new THREE.SphereGeometry(2.1, 28, 28);
-    const laMesh = new THREE.Mesh(laGeo, myocardiumMat);
-    laMesh.position.set(1.4, 1.7, -0.4);
-    procHeartGroup.add(laMesh);
-
-    // 4. Right Atrium 3D Mesh
-    const raGeo = new THREE.SphereGeometry(2.3, 28, 28);
-    const raMesh = new THREE.Mesh(raGeo, myocardiumMat);
-    raMesh.position.set(-1.7, 1.5, 0.2);
-    procHeartGroup.add(raMesh);
-
-    // 5. Aorta 3D Arch Tube
-    class AortaCurve extends THREE.Curve {
-      getPoint(t) {
-        const angle = t * Math.PI * 0.95;
-        const x = Math.sin(angle) * 2.1;
-        const y = Math.cos(angle) * 2.1 + 2.4;
-        const z = -t * 1.4;
-        return new THREE.Vector3(x, y, z);
-      }
-    }
-    const aortaGeo = new THREE.TubeGeometry(new AortaCurve(), 36, 0.82, 18, false);
-    const aortaMesh = new THREE.Mesh(aortaGeo, aortaMat);
-    procHeartGroup.add(aortaMesh);
-
-    // 6. Superior Vena Cava 3D Tube
-    const svcGeo = new THREE.CylinderGeometry(0.7, 0.75, 4.2, 20);
-    const svcMesh = new THREE.Mesh(svcGeo, venaCavaMat);
-    svcMesh.position.set(-2.3, 3.1, 0);
-    procHeartGroup.add(svcMesh);
-
-    // 7. Pulmonary Artery Trunk 3D Tube
-    const paGeo = new THREE.CylinderGeometry(0.78, 0.78, 3.8, 20);
-    const paMesh = new THREE.Mesh(paGeo, venaCavaMat);
-    paMesh.position.set(-0.5, 2.7, 0.9);
-    paMesh.rotation.z = -0.3;
-    procHeartGroup.add(paMesh);
-
-    // 8. Coronary Vascular Branches (Lemon-Green Vascular Arteries on Heart Surface)
-    class CoronaryCurve1 extends THREE.Curve {
-      getPoint(t) {
-        const x = 0.5 + Math.sin(t * Math.PI) * 1.8;
-        const y = 1.2 - t * 3.5;
-        const z = 1.5 + Math.cos(t * Math.PI) * 0.6;
-        return new THREE.Vector3(x, y, z);
-      }
-    }
-    const coronaryGeo1 = new THREE.TubeGeometry(new CoronaryCurve1(), 24, 0.12, 10, false);
-    const coronaryMesh1 = new THREE.Mesh(coronaryGeo1, lemonVesselMat);
-    procHeartGroup.add(coronaryMesh1);
-
-    class CoronaryCurve2 extends THREE.Curve {
-      getPoint(t) {
-        const x = -0.8 - Math.sin(t * Math.PI) * 1.2;
-        const y = 0.8 - t * 3.0;
-        const z = 1.8 + Math.cos(t * Math.PI) * 0.4;
-        return new THREE.Vector3(x, y, z);
-      }
-    }
-    const coronaryGeo2 = new THREE.TubeGeometry(new CoronaryCurve2(), 24, 0.1, 10, false);
-    const coronaryMesh2 = new THREE.Mesh(coronaryGeo2, lemonVesselMat);
-    procHeartGroup.add(coronaryMesh2);
-
-    // 9. SA Node (Pacemaker Origin Center)
-    const saNodeGeo = new THREE.SphereGeometry(0.38, 16, 16);
-    const saNodeMesh = new THREE.Mesh(saNodeGeo, lemonVesselMat);
-    saNodeMesh.position.set(-2.4, 2.4, 0.7);
-    procHeartGroup.add(saNodeMesh);
-
-    // 10. Cyber-Clinical Translucent Wireframe Shell
-    const shellGeo = new THREE.SphereGeometry(4.6, 24, 24);
-    shellGeo.scale(0.95, 1.35, 0.95);
-    const shellMat = new THREE.MeshBasicMaterial({
-      color: 0xD6F92C,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.08
-    });
-    const shellMesh = new THREE.Mesh(shellGeo, shellMat);
-    shellMesh.position.set(0, -0.4, 0);
-    procHeartGroup.add(shellMesh);
 
     // Group for webgl-heart 3D Mesh (github.com/epihel/webgl-heart)
     const webglHeartMeshGroup = new THREE.Group();
@@ -698,7 +567,6 @@ document.addEventListener('DOMContentLoaded', () => {
               }
 
               webglHeartLoaded = true;
-              if (procHeartGroup) procHeartGroup.visible = false;
             });
           });
         });
@@ -758,6 +626,99 @@ document.addEventListener('DOMContentLoaded', () => {
 
     animate3D();
     updateHeartTelemetry();
+  }
+
+  /* ------------------------------------------------------------------------
+   * 6B. STATIC 3D WEBGL HEART SPECIMEN VIEWER (NON-SIMULATING)
+   * ------------------------------------------------------------------------ */
+  const staticHeartCanvas = document.getElementById('static-heart-canvas');
+  if (staticHeartCanvas && typeof THREE !== 'undefined') {
+    const sContainer = staticHeartCanvas.parentElement;
+    const sW = sContainer.clientWidth || 400;
+    const sH = 280;
+
+    const sScene = new THREE.Scene();
+    sScene.background = new THREE.Color(0x060B08);
+
+    const sCamera = new THREE.PerspectiveCamera(40, sW / sH, 0.1, 1000);
+    sCamera.position.set(0, 0, 13.5);
+
+    const sRenderer = new THREE.WebGLRenderer({ canvas: staticHeartCanvas, antialias: true, alpha: true });
+    sRenderer.setSize(sW, sH);
+    sRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const sControls = new THREE.OrbitControls(sCamera, sRenderer.domElement);
+    sControls.enableDamping = true;
+    sControls.dampingFactor = 0.05;
+    sControls.autoRotate = true;
+    sControls.autoRotateSpeed = 0.6; // Gentle rotation without heartbeat simulation
+
+    // Studio Lighting
+    const sHemi = new THREE.HemisphereLight(0xffffff, 0x111813, 1.4);
+    sScene.add(sHemi);
+    const sDir1 = new THREE.DirectionalLight(0xD6F92C, 1.8);
+    sDir1.position.set(10, 15, 12);
+    sScene.add(sDir1);
+    const sDir2 = new THREE.DirectionalLight(0xffffff, 1.2);
+    sDir2.position.set(-10, 10, -10);
+    sScene.add(sDir2);
+
+    const sHeartGroup = new THREE.Group();
+    sScene.add(sHeartGroup);
+
+    // Load webgl-heart 3D OBJ model for static specimen display
+    if (typeof THREE.OBJLoader !== 'undefined' && typeof THREE.MTLLoader !== 'undefined') {
+      const mtlLoader = new THREE.MTLLoader();
+      mtlLoader.setPath('assets/webgl_heart/');
+      mtlLoader.load('heart-front.mtl', (frontMtl) => {
+        frontMtl.preload();
+        const objFront = new THREE.OBJLoader();
+        objFront.setMaterials(frontMtl);
+        objFront.setPath('assets/webgl_heart/');
+        objFront.load('heart-front.obj', (frontObj) => {
+          frontObj.position.set(-7.6, -9.4, 24.2);
+          frontObj.rotation.set(-1.6, 0.4, 0.05);
+          frontObj.scale.set(4, 4, 4);
+          sHeartGroup.add(frontObj);
+
+          mtlLoader.load('heart-back.mtl', (backMtl) => {
+            backMtl.preload();
+            const objBack = new THREE.OBJLoader();
+            objBack.setMaterials(backMtl);
+            objBack.setPath('assets/webgl_heart/');
+            objBack.load('heart-back.obj', (backObj) => {
+              backObj.position.set(32, -3, 3);
+              backObj.rotation.set(-1.6, 0.4, 0.05);
+              sHeartGroup.add(backObj);
+
+              const box = new THREE.Box3().setFromObject(sHeartGroup);
+              const center = box.getCenter(new THREE.Vector3());
+              const size = box.getSize(new THREE.Vector3());
+              sHeartGroup.position.sub(center);
+              const maxDim = Math.max(size.x, size.y, size.z);
+              if (maxDim > 0) {
+                sHeartGroup.scale.setScalar(8.0 / maxDim);
+              }
+            });
+          });
+        });
+      });
+    }
+
+    function renderStaticHeart() {
+      requestAnimationFrame(renderStaticHeart);
+      sControls.update();
+      sRenderer.render(sScene, sCamera);
+    }
+    renderStaticHeart();
+
+    window.addEventListener('resize', () => {
+      if (!staticHeartCanvas.parentElement) return;
+      const nw = staticHeartCanvas.parentElement.clientWidth;
+      sCamera.aspect = nw / sH;
+      sCamera.updateProjectionMatrix();
+      sRenderer.setSize(nw, sH);
+    });
   }
 
 });
